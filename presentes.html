@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="sem-intro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nathália · 15 Anos · Lista de Presentes</title>
+  <meta name="description" content="Lista de presentes de 15 anos de Nathália. Filtre por categoria, veja as preferências da debutante e confirme seu presente.">
+  <meta name="theme-color" content="#88172b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navegação entre páginas -->
+  <nav class="site-nav" aria-label="Navegação principal">
+    <div class="site-nav-inner">
+      <a class="brand-link" href="index.html">
+        <svg class="monograma-mini" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <circle cx="60" cy="60" r="50" stroke="#88172b" stroke-width="2" fill="#fff5e9"/>
+          <circle cx="60" cy="60" r="43" stroke="#e2ad36" stroke-width="1.5"/>
+          <text x="60" y="68" text-anchor="middle" fill="#88172b" font-family="Great Vibes, cursive" font-size="36">N</text>
+          <text x="60" y="88" text-anchor="middle" fill="#b28051" font-family="Cinzel, serif" font-size="10" letter-spacing="3">XV</text>
+        </svg>
+        <div class="brand-text">
+          <strong>Nathália</strong>
+          <span>15 ANOS · 2027</span>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5"/>
+            <path d="M5 9.5V20h14V9.5"/>
+          </svg>
+          Início
+        </a>
+        <a class="nav-link" href="confirmacao.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          Confirmar Presença
+        </a>
+        <a class="nav-link ativo" href="presentes.html" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3.5" y="9" width="17" height="11.5" rx="1.2"/>
+            <path d="M3.5 13h17M12 9v11.5"/>
+            <path d="M12 9C11 6 8.5 5 7.3 6.4 6.2 7.7 8.4 9 12 9Z"/>
+            <path d="M12 9c1-3 3.5-4 4.7-2.6C17.8 7.7 15.6 9 12 9Z"/>
+          </svg>
+          Lista de Presentes
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Cabeçalho da página de presentes -->
+  <header class="presentes-hero">
+    <div class="presentes-hero-inner">
+      <h1>Lista de Presentes</h1>
+      <p>Escolha um item para ir à loja e, depois de finalizar a compra, volte aqui para confirmar e evitar presentes repetidos.</p>
+      <div class="presentes-hero-actions">
+        <button type="button" class="btn-sobre-debutante" id="btn-sobre-debutante">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c1.8-4 14.2-4 16 0"/>
+          </svg>
+          Informações da Debutante
+        </button>
+        <a class="btn" href="confirmacao.html#confirmar-presenca">
+          Confirmar presença
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Lista de Presentes com Filtros -->
+  <main class="presentes-sec" id="presentes" aria-label="Lista de presentes">
+    <div class="presentes-inner">
+      <div class="presentes-controles">
+        <div class="filtros" role="tablist" aria-label="Filtrar presentes por categoria">
+          <button type="button" class="filtro-btn ativo" data-categoria="todos" role="tab" aria-selected="true">Todos</button>
+          <button type="button" class="filtro-btn" data-categoria="roupas" role="tab" aria-selected="false">Roupas</button>
+          <button type="button" class="filtro-btn" data-categoria="eletronicos" role="tab" aria-selected="false">Eletrônicos</button>
+          <button type="button" class="filtro-btn" data-categoria="maquiagem" role="tab" aria-selected="false">Maquiagem</button>
+          <button type="button" class="filtro-btn" data-categoria="musica" role="tab" aria-selected="false">Música</button>
+          <button type="button" class="filtro-btn" data-categoria="esportes" role="tab" aria-selected="false">Esportes</button>
+        </div>
+        <span class="status-api" id="status-api" aria-live="polite">Carregando disponibilidade...</span>
+      </div>
+
+      <div class="grid-container" id="grid-presentes"></div>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <svg class="monograma-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <circle cx="60" cy="60" r="46" stroke="#88172b" stroke-width="1.5"/>
+      <text x="60" y="68" text-anchor="middle" fill="#88172b" font-family="Great Vibes, cursive" font-size="34">N</text>
+      <text x="60" y="88" text-anchor="middle" fill="#b28051" font-family="Cinzel, serif" font-size="10" letter-spacing="3">XV</text>
+    </svg>
+    <span>Nathália · 15 Anos · 30.01.2027</span>
+  </footer>
+
+  <!-- Modal de redirecionamento para loja -->
+  <div id="modal-aviso" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-aviso-titulo">
+    <div class="modal-content">
+      <button type="button" class="close-modal" aria-label="Fechar">&times;</button>
+      <h3 id="modal-aviso-titulo">Você está sendo redirecionado!</h3>
+      <p>Lembre-se de voltar a esta página e clicar em <strong>"Já comprei / Confirmar"</strong> para que outros convidados não escolham o mesmo presente.</p>
+      <a href="#" id="btn-ir-loja" target="_blank" rel="noopener" class="modal-cta">Entendi, ir para a loja</a>
+    </div>
+  </div>
+
+  <!-- Modal de informações da debutante -->
+  <div id="modal-debutante" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-debutante-titulo">
+    <div class="modal-content">
+      <button type="button" class="close-modal" aria-label="Fechar">&times;</button>
+      <h3 id="modal-debutante-titulo">Sobre a Debutante</h3>
+      <p>Algumas dicas e medidas da Nathália para ajudar na escolha do presente perfeito.</p>
+
+      <div class="perfil-grid">
+        <div class="perfil-item">
+          <small>Altura</small>
+          <strong>1,62 m (editar)</strong>
+        </div>
+        <div class="perfil-item">
+          <small>Cor favorita</small>
+          <strong>Marsala e Rosa (editar)</strong>
+        </div>
+        <div class="perfil-item">
+          <small>Número de sapato</small>
+          <strong>37 (editar)</strong>
+        </div>
+        <div class="perfil-item">
+          <small>Tamanho de roupa</small>
+          <strong>M / 38 (editar)</strong>
+        </div>
+        <div class="perfil-item">
+          <small>Estilo musical</small>
+          <strong>Pop / Indie (editar)</strong>
+        </div>
+        <div class="perfil-item">
+          <small>Esporte favorito</small>
+          <strong>Vôlei / Academia (editar)</strong>
+        </div>
+        <div class="perfil-item">
+          <small>Aroma / Perfume</small>
+          <strong>Floral doce (editar)</strong>
+        </div>
+        <div class="perfil-item">
+          <small>Maquiagem</small>
+          <strong>Tons rosados e dourado</strong>
+        </div>
+      </div>
+
+      <p class="perfil-obs">
+        <strong>Dica:</strong> Caso queira presentear com outro item fora da lista, essas medidas ajudam bastante!
+      </p>
+
+      <button type="button" class="modal-cta" id="btn-fechar-debutante">Fechar</button>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

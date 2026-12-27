@@ -1,0 +1,804 @@
+/* =============================================
+   PÁGINA PRINCIPAL (index.html)
+   Baseada na paleta de img/Paleta.JPG e no PDF
+   de referência img/ref/Aniversário 15 Nathália
+   ============================================= */
+
+body.pagina-home {
+  background-color: var(--pessego);
+  color: var(--marsala);
+  font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif;
+  overflow-x: clip;
+}
+
+/* Botões e pílulas reutilizáveis */
+.home-pill-title {
+  display: inline-block;
+  margin: 0 auto 1.2rem;
+  padding: 0.42rem 2rem;
+  border-radius: 999px;
+  background: rgba(234, 164, 171, 0.45);
+  color: var(--marsala);
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(1.15rem, 3vw, 1.85rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.home-btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 2.3rem;
+  border-radius: 999px;
+  background: rgba(234, 164, 171, 0.88);
+  border: 1.5px solid rgba(136, 23, 43, 0.25);
+  color: var(--marsala);
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(0.95rem, 2.2vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 12px 26px -14px rgba(136, 23, 43, 0.45);
+  transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.home-btn-pill:hover {
+  transform: translateY(-2px);
+  background: var(--rosa);
+  box-shadow: 0 16px 30px -12px rgba(136, 23, 43, 0.52);
+}
+
+.home-btn-pill:active {
+  transform: translateY(0);
+}
+
+.home-divider {
+  display: block;
+  width: min(260px, 68vw);
+  height: auto;
+  margin: 1.4rem auto 0;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.home-divider-thin {
+  width: min(360px, 78vw);
+  height: 1px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, transparent, var(--ouro) 20%, var(--ouro) 80%, transparent);
+  position: relative;
+}
+
+.home-divider-thin::after {
+  content: '✦';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: inherit;
+  color: var(--ouro);
+  font-size: 0.85rem;
+  padding: 0 0.5rem;
+}
+
+/* Ornamentos flutuantes */
+.orn {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.sparkle {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(226, 173, 54, 0.52) 0%, rgba(226, 173, 54, 0.12) 45%, transparent 72%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sparkle::before {
+  content: '✦';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fffaf4;
+  font-size: 0.9rem;
+}
+
+/* =============================================
+   SEÇÃO 1: HERO SPLIT ASSIMÉTRICO
+   ============================================= */
+.hero-split {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 82svh;
+  background: var(--creme);
+  overflow: hidden;
+}
+
+.hero-jardim {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 440px;
+  padding: 3rem 1.5rem;
+  background: url('img/hero-jardim.jpg') left center / cover no-repeat;
+}
+
+.hero-jardim::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 46% 50%, rgba(255, 245, 233, 0.35), transparent 65%);
+}
+
+.hero-brasao {
+  position: relative;
+  z-index: 2;
+  width: min(330px, 82vw);
+  aspect-ratio: 4 / 4.7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.2rem 1.6rem;
+  background: var(--creme);
+  border-radius: 44% 44% 46% 46% / 28% 28% 28% 28%;
+  border: 2.5px solid var(--ouro);
+  box-shadow:
+    0 0 0 7px var(--creme),
+    0 0 0 9px var(--ouro),
+    0 22px 46px -24px rgba(136, 23, 43, 0.4);
+  text-align: center;
+}
+
+.hero-15-wrap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  line-height: 1;
+}
+
+.hero-15 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(6rem, 16vw, 9.2rem);
+  font-weight: 600;
+  color: rgba(234, 164, 171, 0.92);
+  letter-spacing: -0.04em;
+  line-height: 0.85;
+}
+
+.hero-anos {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -42%);
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3.4rem, 9vw, 5.2rem);
+  color: var(--marsala);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.hero-nome {
+  margin: 0.9rem 0 0;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(1.7rem, 4.4vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--caramelo);
+  text-transform: uppercase;
+}
+
+.hero-borboleta {
+  position: absolute;
+  width: 68px;
+  top: 22%;
+  right: -18px;
+  opacity: 0.9;
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+
+.hero-foto {
+  position: relative;
+  min-height: 360px;
+  overflow: hidden;
+  background: #2f3b28;
+}
+
+.hero-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+/* =============================================
+   SEÇÃO 2: 15 PRIMAVERAS
+   ============================================= */
+.sec-primaveras {
+  position: relative;
+  padding: clamp(3.5rem, 8vw, 6rem) clamp(1.25rem, 5vw, 3.5rem);
+  background: linear-gradient(180deg, #fceada 0%, var(--pessego) 48%, #f6c9cf 100%);
+  overflow: hidden;
+}
+
+.primaveras-frame {
+  position: relative;
+  z-index: 2;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(2rem, 4vw, 3rem) clamp(1.2rem, 3.5vw, 2.8rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.8rem, 4vw, 3rem);
+  align-items: center;
+}
+
+/* Molduras de canto finas douradas */
+.primaveras-frame::before,
+.primaveras-frame::after {
+  content: '';
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  border-color: var(--ouro);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.primaveras-frame::before {
+  top: 0;
+  left: 0;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.primaveras-frame::after {
+  bottom: 0;
+  right: 0;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+.foto-rasgada {
+  margin: 0 auto;
+  max-width: 310px;
+  width: 100%;
+  filter: drop-shadow(0 16px 24px rgba(136, 23, 43, 0.22));
+}
+
+.foto-rasgada img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
+  object-fit: cover;
+  object-position: center 20%;
+  clip-path: polygon(
+    2% 4%, 9% 1%, 18% 4%, 27% 1%, 38% 3%, 49% 0%, 60% 3%, 72% 1%, 83% 4%, 93% 1%, 98% 6%,
+    99% 18%, 97% 31%, 99% 46%, 97% 61%, 99% 76%, 97% 90%,
+    95% 98%, 85% 95%, 74% 99%, 61% 96%, 49% 99%, 36% 96%, 24% 99%, 13% 96%, 3% 98%,
+    1% 86%, 3% 71%, 1% 56%, 3% 40%, 1% 24%
+  );
+}
+
+.texto-primaveras {
+  color: var(--marsala);
+}
+
+.texto-primaveras h2 {
+  margin: 0 0 1rem;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(1.9rem, 4.4vw, 2.9rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--marsala);
+}
+
+.texto-primaveras p {
+  margin: 0 0 1rem;
+  font-size: clamp(1.12rem, 2.2vw, 1.38rem);
+  line-height: 1.55;
+  color: var(--marsala);
+}
+
+.texto-primaveras p:last-child {
+  margin-bottom: 0;
+}
+
+.buque-topo-dir {
+  width: clamp(140px, 20vw, 230px);
+  top: -12px;
+  right: -14px;
+  transform: scaleX(-1);
+  opacity: 0.94;
+}
+
+.buque-base-esq {
+  width: clamp(140px, 20vw, 230px);
+  bottom: -14px;
+  left: -14px;
+  opacity: 0.94;
+}
+
+/* =============================================
+   SEÇÃO 3: SAVE THE DATE & CALENDÁRIO
+   ============================================= */
+.sec-save-date {
+  position: relative;
+  padding: clamp(3rem, 7vw, 5rem) clamp(1.2rem, 4vw, 2.5rem) clamp(3rem, 6vw, 4.2rem);
+  background:
+    radial-gradient(circle at 20% 25%, rgba(255, 245, 233, 0.72), transparent 42%),
+    radial-gradient(circle at 80% 30%, rgba(255, 245, 233, 0.68), transparent 46%),
+    radial-gradient(circle at 50% 80%, rgba(255, 245, 233, 0.55), transparent 52%),
+    linear-gradient(180deg, #fbd7dc 0%, #f5cbd3 52%, #f4c6cf 100%);
+  overflow: hidden;
+  text-align: center;
+}
+
+.save-tiara {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: clamp(92px, 14vw, 128px);
+  height: auto;
+  margin: 0 auto 1.4rem;
+}
+
+.save-grid {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.2rem;
+  align-items: center;
+}
+
+.save-hora {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(4.2rem, 11vw, 7rem);
+  font-weight: 500;
+  line-height: 0.95;
+  color: rgba(188, 120, 128, 0.92);
+  margin: 0;
+}
+
+.save-data-texto {
+  display: inline-block;
+  margin: 0.6rem 0 0.4rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1.5px solid var(--marsala);
+  font-size: clamp(1.3rem, 3vw, 1.85rem);
+  font-weight: 600;
+  color: var(--marsala);
+}
+
+.save-sub {
+  margin: 0.45rem 0 0;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(0.95rem, 2.2vw, 1.18rem);
+  letter-spacing: 0.14em;
+  color: var(--marsala);
+  text-transform: uppercase;
+}
+
+.calendario-card {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.calendario-mes {
+  margin: 0 0 0.65rem;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.14em;
+  color: var(--marsala);
+  text-transform: uppercase;
+}
+
+.calendario-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.35rem 0.15rem;
+  align-items: center;
+  justify-items: center;
+}
+
+.cal-dow {
+  width: 100%;
+  padding-bottom: 0.35rem;
+  margin-bottom: 0.25rem;
+  border-bottom: 1px solid rgba(136, 23, 43, 0.55);
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--marsala);
+}
+
+.cal-dia {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--marsala);
+}
+
+.cal-dia.destaque {
+  background: var(--rosa);
+  color: var(--marsala);
+  border: 1.5px solid var(--marsala);
+  box-shadow: 0 4px 12px -4px rgba(136, 23, 43, 0.45);
+}
+
+.save-assinatura {
+  position: relative;
+  z-index: 2;
+  margin: 2rem 0 0;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2rem, 5vw, 2.9rem);
+  color: var(--marsala);
+}
+
+.corrimao-esq,
+.corrimao-dir {
+  width: clamp(130px, 24vw, 290px);
+  bottom: 0;
+  opacity: 0.85;
+}
+
+.corrimao-esq {
+  left: -24px;
+  transform: scaleX(-1);
+}
+
+.corrimao-dir {
+  right: -24px;
+}
+
+/* =============================================
+   FAIXAS FOTOGRÁFICAS FULL-BLEED
+   ============================================= */
+.faixa-foto {
+  margin: 0;
+  width: 100%;
+  overflow: hidden;
+  background: #3a4231;
+}
+
+.faixa-foto img {
+  display: block;
+  width: 100%;
+  height: clamp(280px, 52vw, 560px);
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+/* =============================================
+   SEÇÃO 5: DRESS CODE
+   ============================================= */
+.sec-dress-code {
+  position: relative;
+  padding: clamp(3rem, 7vw, 5rem) clamp(1.2rem, 4vw, 2.5rem);
+  background:
+    radial-gradient(circle at 18% 35%, rgba(255, 245, 233, 0.65), transparent 46%),
+    radial-gradient(circle at 82% 65%, rgba(255, 245, 233, 0.6), transparent 48%),
+    linear-gradient(180deg, #fbdce1 0%, #f1c0ca 100%);
+  text-align: center;
+  overflow: hidden;
+}
+
+.dress-conteudo {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.dress-icone {
+  display: block;
+  width: 82px;
+  height: auto;
+  margin: 0 auto 1rem;
+  color: var(--caramelo);
+}
+
+.dress-card {
+  margin-top: 0.8rem;
+  padding: clamp(1.5rem, 3.5vw, 2.2rem) clamp(1.4rem, 4vw, 2.4rem);
+  border-radius: 30px;
+  background: rgba(234, 164, 171, 0.36);
+  border: 1px solid rgba(255, 245, 233, 0.6);
+  color: var(--marsala);
+  font-size: clamp(1.18rem, 2.4vw, 1.48rem);
+  line-height: 1.5;
+}
+
+.dress-card p {
+  margin: 0;
+}
+
+.coluna-esq,
+.coluna-dir {
+  display: none;
+  bottom: 0.5rem;
+  width: clamp(160px, 20vw, 250px);
+  opacity: 0.96;
+}
+
+.coluna-esq {
+  left: -18px;
+}
+
+.coluna-dir {
+  right: -18px;
+  transform: scaleX(-1);
+}
+
+/* =============================================
+   SEÇÃO 6: GALERIA EM MOLDURAS DOURADAS
+   ============================================= */
+.sec-galeria {
+  position: relative;
+  padding: clamp(3rem, 7vw, 5rem) clamp(1.2rem, 4vw, 2.5rem);
+  background: linear-gradient(180deg, #fcebd9 0%, var(--pessego) 42%, #f4c8d1 100%);
+  overflow: hidden;
+}
+
+.galeria-grid {
+  position: relative;
+  z-index: 2;
+  max-width: 1020px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+.moldura-dourada {
+  position: relative;
+  padding: 12px;
+  background: linear-gradient(145deg, #c9973b 0%, #f1d38a 26%, #9b6b21 52%, #e2ad36 78%, #835617 100%);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 245, 233, 0.45),
+    0 20px 36px -18px rgba(74, 31, 38, 0.52);
+}
+
+.moldura-inner {
+  overflow: hidden;
+  background: var(--creme);
+  padding: 3px;
+}
+
+.moldura-dourada img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+/* =============================================
+   SEÇÃO 7: ESPAÇO MOCAMBO (LOCALIZAÇÃO)
+   ============================================= */
+.sec-local {
+  position: relative;
+  padding: clamp(3.2rem, 7vw, 5rem) clamp(1.2rem, 4vw, 2.5rem);
+  background: linear-gradient(180deg, #fbeadb 0%, var(--pessego) 45%, #f5c3cc 100%);
+  text-align: center;
+  overflow: hidden;
+}
+
+.local-conteudo {
+  position: relative;
+  z-index: 2;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.local-texto {
+  margin: 0 auto 1.4rem;
+  font-size: clamp(1.18rem, 2.4vw, 1.46rem);
+  line-height: 1.55;
+  color: var(--marsala);
+}
+
+.local-pin {
+  display: block;
+  width: 56px;
+  height: auto;
+  margin: 0 auto 1.2rem;
+  color: var(--ouro);
+}
+
+.arranjo-esq,
+.arranjo-dir {
+  display: none;
+  top: 0;
+  width: clamp(120px, 16vw, 195px);
+  opacity: 0.94;
+}
+
+.arranjo-esq {
+  left: 0;
+}
+
+.arranjo-dir {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+/* =============================================
+   SEÇÃO 8: LISTA DE PRESENTES CTA
+   ============================================= */
+.sec-presentes-cta {
+  position: relative;
+  padding: clamp(4.5rem, 11vw, 8rem) clamp(1.2rem, 4vw, 2.5rem) clamp(3.2rem, 7vw, 4.8rem);
+  background: linear-gradient(180deg, #fde8d6 0%, var(--pessego) 50%, #f5c2cb 100%);
+  text-align: center;
+  overflow: hidden;
+}
+
+.guirlanda-topo {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1160px, 118vw);
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.presentes-cta-conteudo {
+  position: relative;
+  z-index: 2;
+  max-width: 580px;
+  margin: clamp(1.5rem, 4vw, 3.2rem) auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.presentes-card-pill {
+  width: 100%;
+  padding: 1.15rem 1.8rem;
+  border-radius: 26px;
+  background: rgba(234, 164, 171, 0.36);
+  color: var(--marsala);
+  font-size: clamp(1.14rem, 2.3vw, 1.38rem);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.presentes-cta-acoes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 0.4rem;
+}
+
+.presentes-icone {
+  width: 30px;
+  height: 30px;
+  color: var(--ouro);
+  flex-shrink: 0;
+}
+
+/* =============================================
+   SEÇÃO 10: ENCERRAMENTO / CONFIRMAR PRESENÇA
+   ============================================= */
+.sec-encerramento {
+  position: relative;
+  min-height: clamp(420px, 68vw, 680px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 3rem 1.5rem clamp(2.2rem, 5vw, 3.6rem);
+  background: url('img/final-jardim.jpg') center bottom / cover no-repeat;
+  overflow: hidden;
+}
+
+.sec-encerramento::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(255, 245, 233, 0.35) 100%);
+  pointer-events: none;
+}
+
+.btn-confirmar-final {
+  position: relative;
+  z-index: 2;
+  padding: 0.92rem 2.8rem;
+  font-size: clamp(1.02rem, 2.4vw, 1.32rem);
+  background: rgba(234, 164, 171, 0.95);
+  border-color: var(--marsala);
+}
+
+/* =============================================
+   ANIMAÇÕES SUAVES DE ENTRADA
+   ============================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =============================================
+   BREAKPOINTS DESKTOP
+   ============================================= */
+@media (min-width: 768px) {
+  .hero-split {
+    grid-template-columns: 1.05fr 0.95fr;
+    min-height: clamp(560px, 78svh, 760px);
+  }
+
+  .hero-foto {
+    margin-left: -46px;
+    clip-path: polygon(
+      14% 0%, 100% 0%, 100% 100%, 0% 100%,
+      2% 88%, 1% 74%, 4% 60%, 3% 46%, 6% 32%, 9% 18%
+    );
+  }
+
+  .primaveras-frame {
+    grid-template-columns: 0.88fr 1.25fr;
+  }
+
+  .save-grid {
+    grid-template-columns: 0.85fr 1fr;
+    gap: 3rem;
+  }
+
+  .coluna-esq,
+  .coluna-dir,
+  .arranjo-esq,
+  .arranjo-dir {
+    display: block;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-borboleta {
+    width: 52px;
+    right: -10px;
+  }
+
+  .corrimao-esq,
+  .corrimao-dir {
+    opacity: 0.35;
+    width: 120px;
+  }
+
+  .galeria-grid {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+  }
+}
