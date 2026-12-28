@@ -3,17 +3,13 @@
 // Edite aqui os dados da debutante, número de WhatsApp e presentes
 // ============================================================
 const CONFIG = {
-  // Número do WhatsApp para receber as confirmações (somente dígitos: DDI + DDD + número)
-  whatsappNumero: '5561999999999',
+  whatsappNumero: '5561991215668',
 
-  // Em produção (Netlify/Vercel), troque pela URL do seu backend no Render:
-  // Ex.: 'https://presentes-15anos-backend.onrender.com'
   apiUrl:
     window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
       ? 'http://127.0.0.1:5000'
-      : 'https://presentes-casamento-backend.onrender.com',
+      : 'https://nath-15.onrender.com',
 
-  // Data alvo da festa (UTC). 30/01/2027 às 19h00 (horário de Brasília, UTC-3 => 22:00 UTC)
   dataEventoUTC: Date.UTC(2027, 0, 30, 22, 0, 0),
   diaEventoBR: '2027-01-30',
 };
@@ -26,118 +22,141 @@ const CATEGORIAS_LABEL = {
   esportes: 'Esportes',
 };
 
-// Lista de presentes da Nathália (mantenha ou atualize os nomes, categorias e links)
 const PRESENTES = [
   {
     id: 'presente-01',
-    nome: 'Presente 01',
+    nome: 'Calça Jeans Punk',
     categoria: 'roupas',
-    descricao: 'Clique em "Ir para a loja" para conferir este item e depois volte aqui para confirmar.',
+    imagem: 'https://down-br.img.susercontent.com/file/sg-11134201-825zo-mkt4o6f7zz7n51@resize_w450_nl.webp',
     link: 'https://br.shp.ee/E4VotHFV',
     icone: 'roupas',
   },
   {
     id: 'presente-02',
-    nome: 'Presente 02',
+    nome: 'allstar',
     categoria: 'roupas',
-    descricao: 'Clique em "Ir para a loja" para conferir este item e depois volte aqui para confirmar.',
-    link: 'https://br.shp.ee/adiLSBdf',
+    imagem: '',
+    link: 'https://www.centauro.com.br/tenis-converse-all-star-ct-as-core-hi-ct0004-unissex-883833.html?cor=01&utm_source=share_by_copying_link&utm_medium=organic&utm_campaign=product&utm_content=cta',
     icone: 'roupas',
   },
   {
     id: 'presente-03',
-    nome: 'Presente 03',
+    nome: 'Calça Jeans Baggy',
     categoria: 'roupas',
-    descricao: 'Clique em "Ir para a loja" para conferir este item e depois volte aqui para confirmar.',
+    imagem: '',
     link: 'https://br.shp.ee/Ln991G3c',
     icone: 'bolsa',
   },
   {
     id: 'presente-04',
-    nome: 'Presente 04',
+    nome: 'Moletom Canguru',
     categoria: 'eletronicos',
-    descricao: 'Clique em "Ir para a loja" para conferir este item e depois volte aqui para confirmar.',
+    imagem: '',
     link: 'https://br.shp.ee/p5GUrw8y',
     icone: 'eletronicos',
   },
   {
     id: 'presente-05',
-    nome: 'Presente 05',
-    categoria: 'eletronicos',
-    descricao: 'Clique em "Ir para a loja" para conferir este item e depois volte aqui para confirmar.',
+    nome: 'Squish',
+    categoria: 'Brinquedos',
+    imagem: '',
     link: 'https://br.shp.ee/xuy4wnFq',
     icone: 'camera',
   },
   {
     id: 'presente-06',
-    nome: 'Presente 06',
-    categoria: 'eletronicos',
-    descricao: 'Clique em "Ir para a loja" para conferir este item e depois volte aqui para confirmar.',
+    nome: 'Óculos filtro de luz azul',
+    categoria: 'acessórios',
+    imagem: '',
     link: 'https://br.shp.ee/8xmfXVZB',
     icone: 'luminaria',
   },
   {
     id: 'presente-07',
-    nome: 'Presente 07',
-    categoria: 'maquiagem',
-    descricao: 'Clique em "Ir para a loja" para conferir este item e depois volte aqui para confirmar.',
+    nome: 'Colar de Estrelas',
+    categoria: 'acessórios',
+    imagem: '',
     link: 'https://br.shp.ee/VccesXsc',
     icone: 'maquiagem',
   },
   {
     id: 'presente-08',
-    nome: 'Presente 08',
-    categoria: 'maquiagem',
-    descricao: 'Clique em "Ir para a loja" para conferir este item e depois volte aqui para confirmar.',
+    nome: 'Kit pulseiras de prata',
+    categoria: 'acessórios',
+    imagem: '',
     link: 'https://br.shp.ee/SeGAUpY1',
     icone: 'skincare',
   },
   {
     id: 'presente-09',
-    nome: 'Presente 09',
-    categoria: 'maquiagem',
-    descricao: 'Clique em "Ir para a loja" para conferir este item e depois volte aqui para confirmar.',
+    nome: 'Câmera digital',
+    categoria: 'eletronicos',
+    imagem: '',
     link: 'https://br.shp.ee/ivmdqndK',
     icone: 'perfume',
   },
   {
     id: 'presente-10',
-    nome: 'Presente 10',
-    categoria: 'musica',
-    descricao: 'Clique em "Ir para a loja" para conferir este item e depois volte aqui para confirmar.',
+    nome: 'Camiseta streetwear',
+    categoria: 'roupa',
+    imagem: '',
     link: 'https://br.shp.ee/jfUVU5rQ',
     icone: 'musica',
   },
   {
     id: 'presente-11',
-    nome: 'Presente 11',
+    nome: '',
     categoria: 'musica',
-    descricao: 'Clique em "Ir para a loja" para conferir este item e depois volte aqui para confirmar.',
+    imagem: '',
     link: 'https://br.shp.ee/BTdRjV1H',
     icone: 'fone',
   },
   {
     id: 'presente-12',
-    nome: 'Presente 12',
-    categoria: 'esportes',
-    descricao: 'Clique em "Ir para a loja" para conferir este item e depois volte aqui para confirmar.',
-    link: 'https://br.shp.ee/8knJ9yiq',
+    nome: 'Kit livros William Shakespeare',
+    categoria: 'livros',
+    imagem: '',
+    link: 'https://a.co/d/07JdghLc',
     icone: 'esportes',
   },
   {
     id: 'presente-13',
-    nome: 'Presente 13',
-    categoria: 'esportes',
-    descricao: 'Clique em "Ir para a loja" para conferir este item e depois volte aqui para confirmar.',
-    link: 'https://br.shp.ee/MMqHhCS6',
+    nome: 'Blusa estiosa',
+    categoria: 'roupas',
+    imagem: '',
+    link: '',
     icone: 'esportes',
   },
   {
     id: 'presente-14',
-    nome: 'Presente 14',
+    nome: 'Camiseta Hell-Fire',
     categoria: 'roupas',
-    descricao: 'Clique em "Ir para a loja" para conferir este item e depois volte aqui para confirmar.',
+    imagem: '',
     link: 'https://br.shp.ee/rZbUme39',
+    icone: 'joia',
+  },
+  {
+    id: 'presente-15',
+    nome: 'Box livros Clássicos Góticos',
+    categoria: 'livros',
+    imagem: '',
+    link: 'https://a.co/d/0iZST7BM',
+    icone: 'joia',
+  },
+  {
+    id: 'presente-16',
+    nome: 'Box livros Contos de fadas Irmãos Grimm',
+    categoria: 'livros',
+    imagem: '',
+    link: 'https://a.co/d/0aHGm07Y',
+    icone: 'joia',
+  },
+  {
+    id: 'presente-17',
+    nome: 'Box livros HG Wells',
+    categoria: 'livros',
+    imagem: '',
+    link: 'https://a.co/d/04feL2KY',
     icone: 'joia',
   },
 ];
@@ -438,11 +457,14 @@ document.addEventListener('DOMContentLoaded', () => {
       <article class="card" data-id="${escapeHtml(item.id)}" data-nome="${escapeHtml(item.nome)}" data-categoria="${escapeHtml(item.categoria)}">
         <div class="card-media">
           <span class="card-badge">${escapeHtml(CATEGORIAS_LABEL[item.categoria] || item.categoria)}</span>
-          ${svgIconePresente(item.icone)}
+          ${
+            item.imagem
+              ? `<img src="${escapeHtml(item.imagem)}" alt="${escapeHtml(item.nome)}" loading="lazy">`
+              : svgIconePresente(item.icone)
+          }
         </div>
         <div class="card-content">
           <h3>${escapeHtml(item.nome)}</h3>
-          <p class="card-desc">${escapeHtml(item.descricao)}</p>
           <div class="card-actions">
             <button type="button" class="btn-presentear" data-link="${escapeHtml(item.link)}">Ir para a loja</button>
             <button type="button" class="btn-confirmar">Já comprei / Confirmar</button>

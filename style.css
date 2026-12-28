@@ -1088,6 +1088,7 @@ input {
 .card-media {
   position: relative;
   height: 176px;
+  border-radius: 18.5px 18.5px 0 0;
   background: linear-gradient(145deg, var(--rosa) 0%, var(--marsala) 100%);
   display: flex;
   align-items: center;
@@ -1119,9 +1120,11 @@ input {
 }
 
 .card-media img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: inherit;
 }
 
 .card-content {
@@ -1150,7 +1153,8 @@ input {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: auto;
+  padding-top: 8px;
 }
 
 .btn-presentear,
